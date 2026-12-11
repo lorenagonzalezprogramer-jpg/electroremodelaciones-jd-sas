@@ -9,9 +9,9 @@ const contactSchema = z.object({
   servicio: z.string(),
   cobertura: z.string(),
   mensaje: z.string().min(5, "Cuéntanos brevemente qué necesitas."),
-  aceptaPolitica: z.literal(true, {
-    errorMap: () => ({ message: "Debes aceptar la política de datos." }),
-  }),
+ aceptaTerminos: z.literal(true, {
+  message: 'Debes aceptar la política de tratamiento de datos',
+}),
 });
 
 export async function POST(request: Request) {
